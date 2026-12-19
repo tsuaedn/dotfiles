@@ -46,6 +46,7 @@ render = true
 [keys.normal]
 L = ":buffer-next"
 H = ":buffer-previous"
+C-p = "@:sh "
 
 C-s = ":w"
 esc = ["collapse_selection", "keep_primary_selection"]
