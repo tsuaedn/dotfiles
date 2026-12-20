@@ -1,4 +1,4 @@
-theme = "base16_transparent"
+theme = "catppuccin_mocha" # base16_transparent
 
 [editor]
 bufferline = "multiple"
@@ -43,9 +43,17 @@ mode.select = "SELECT"
 [editor.indent-guides]
 render = true
 
+[keys.select]
+"C-h" = "jump_view_left"
+"C-l" = "jump_view_right"
+
 [keys.normal]
 L = ":buffer-next"
 H = ":buffer-previous"
+
+"C-h" = "jump_view_left"
+"C-l" = "jump_view_right"
+
 C-p = "@:sh "
 
 C-s = ":w"
