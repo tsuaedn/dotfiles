@@ -1,7 +1,7 @@
 background = #000000
 foreground = #ffffff
 
-background-opacity = .4
+background-opacity = .75
 font-size = 15
 
 window-padding-x = 5
