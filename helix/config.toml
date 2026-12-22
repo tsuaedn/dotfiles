@@ -105,5 +105,5 @@ space.e = [
 # ]
 
 [keys.insert]
-C-s = [":w", "normal_mode"]
+x.x = [":w", "normal_mode"]
 j.j = "normal_mode"
