@@ -13,10 +13,6 @@ required-root-patterns = ["biome.json", "biome.jsonc"]
 command = "tsgo"
 args = ["--lsp", "--stdio"]
 
-[language-server.astro-ls]
-command = "astro-ls"
-args = ["--stdio"]
-config = { typescript = { tsdk = "/home/tsuaedn/.bun/install/global/node_modules/typescript/lib" } }
 [language-server.rust-analyzer.config]
 check = { command = "clippy" }
 cargo = { features = "all" }
@@ -53,9 +49,13 @@ auto-format = true
 
 [[language]]
 name = "astro"
-language-servers = ["astro-ls", "emmet-ls"]
 auto-format = true
-formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-astro", "--parser", "astro"] }
+formatter = { command = "bunx", args = ["prettier", "--plugin", "prettier-plugin-astro", "--parser", "astro"] }
+
+[language-server.astro-ls]
+command = "astro-ls"
+args = ["--stdio"]
+config = { typescript = { tsdk = "node_modules/typescript/lib" }, environment = "node" }
 
 # ── TypeScript / JavaScript ──────────────────────────────────────
 

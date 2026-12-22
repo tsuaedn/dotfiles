@@ -10,10 +10,26 @@ true-color = true
 mouse = false
 scrolloff = 8
 idle-timeout = 50
+
+completion-timeout = 5
 completion-trigger-len = 1
+
+popup-border = "all"
+completion-replace = true
+trim-final-newlines = true
 trim-trailing-whitespace = true
 insert-final-newline = true
 end-of-line-diagnostics = "hint"
+rulers = [100]
+
+[editor.auto-save]
+focus-lost = true
+
+[editor.soft-wrap]
+enable = true
+
+[editor.whitespace]
+render = { tab = "all" }
 
 [editor.inline-diagnostics]
 cursor-line = "warning"
@@ -63,11 +79,21 @@ space.b.c = ":buffer-close!"
 space.space = "file_picker"
 
 space.e = [
-  ':sh rm -f /tmp/unique-file',
-  ':insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file',
-  ':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty',
-  ':open %sh{cat /tmp/unique-file}',
+  ':sh rm -f /tmp/helix-yazi-chooser',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/helix-yazi-chooser',
+  ':insert-output printf "\033[?1049h\033[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/helix-yazi-chooser}',
   ':redraw',
+]
+
+space.g.g = [
+  ':write-all',
+  ':new',
+  ':insert-output lazygit',
+  ':insert-output printf "\033[?1049h\033[?2004h" > /dev/tty',
+  ':buffer-close!',
+  ':redraw',
+  ':reload-all',
 ]
 
 [keys.insert]
